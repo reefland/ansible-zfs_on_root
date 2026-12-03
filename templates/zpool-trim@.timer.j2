@@ -4,6 +4,10 @@ Description=Discard unused blocks in ZFS pool %I
 [Timer]
 OnCalendar={{ zfs_pool_trim_systemd_oncalendar }}
 Persistent=true
+# Add a random delay to start to prevent all systems from
+# running trim at the same time and prevent all pools from
+# trimming at the same time
+RandomizedDelaySec=30m
 
 [Install]
 WantedBy=timers.target
